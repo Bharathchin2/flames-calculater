@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLAMES Relationship Calculator 💞</title>
+
+<!-- ===== CSS Styling ===== -->
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        padding: 40px;
+        width: 350px;
+        text-align: center;
+        color: #fff;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    img {
+        width: 80px;
+        margin-bottom: 10px;
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        margin: 10px 0;
+        outline: none;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    button {
+        background: #ff5c8d;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        color: #fff;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff2e63;
+        transform: scale(1.05);
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .footer {
+        margin-top: 25px;
+        font-size: 13px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="https://cdn-icons-png.flaticon.com/512/210/210545.png" alt="flames logo">
+        <h1>💞 FLAMES Relationship Test 💞</h1>
+        <p>Find your relationship fate!</p>
+
+        <input type="text" id="name1" placeholder="Enter First Name">
+        <input type="text" id="name2" placeholder="Enter Second Name">
+        <button onclick="calculateFlames()">Calculate 💫</button>
+
+        <div class="result" id="result"></div>
+
+        <div class="footer">Made with ❤️ by Bharat</div>
+    </div>
+
+<!-- ===== JavaScript Logic ===== -->
+<script>
+function calculateFlames() {
+    let name1 = document.getElementById('name1').value.trim().toLowerCase();
+    let name2 = document.getElementById('name2').value.trim().toLowerCase();
+    let resultDiv = document.getElementById('result');
+
+    if (!name1 || !name2) {
+        resultDiv.innerHTML = "⚠️ Please enter both names!";
+        return;
+    }
+
+    name1 = name1.replace(/\s+/g, '');
+    name2 = name2.replace(/\s+/g, '');
+
+    // Remove common letters
+    let arr1 = name1.split('');
+    let arr2 = name2.split('');
+
+    for (let i = 0; i < arr1.length; i++) {
+        let index = arr2.indexOf(arr1[i]);
+        if (index !== -1) {
+            arr1.splice(i, 1);
+            arr2.splice(index, 1);
+            i--;
+        }
+    }
+
+    let remainingCount = arr1.length + arr2.length;
+
+    // FLAMES logic
+    let flames = ['F','L','A','M','E','S'];
+    let index = 0;
+
+    while (flames.length > 1) {
+        index = (index + remainingCount - 1) % flames.length;
+        flames.splice(index, 1);
+    }
+
+    let outcome = "";
+    switch(flames[0]) {
+        case 'F': outcome = "Friends 👬"; break;
+        case 'L': outcome = "Lovers 💖"; break;
+        case 'A': outcome = "Affection ❤️"; break;
+        case 'M': outcome = "Marriage 💍"; break;
+        case 'E': outcome = "Enemies 😈"; break;
+        case 'S': outcome = "Siblings 👨‍👩‍👧‍👦"; break;
+    }
+
+    resultDiv.innerHTML = `<hr> 🔠 Remaining Letters: ${remainingCount}<br>💫 Result: <strong>${outcome}</strong>`;
+}
+</script>
+</body>
+</html>
